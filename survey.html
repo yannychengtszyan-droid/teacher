@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24/25年度香港基督教服務處天恒幼兒學校持份者對學校意見問卷 – 教師</title>
+  <style>
+    body { font-family:"Microsoft JhengHei",Arial,sans-serif; margin:0; padding:0; background:#f5f7fa; color:#333; line-height:1.6; }
+    header { background:#3f51b5; color:white; padding:1rem; text-align:center; }
+    header h1 { font-size:1.3rem; margin-bottom:0.5rem; }
+    .instructions { max-width:900px; margin:auto; background:#fff; padding:1.2rem 1.5rem; margin-top:1rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    .instructions ul { padding-left:1.2rem; }
+    main { max-width:900px; margin:auto; padding:1rem; }
+    section { background:white; margin-bottom:1.5rem; padding:1rem 1.5rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    h2 { color:#3f51b5; font-size:1.2rem; margin-bottom:1rem; }
+    .question { margin-bottom:1rem; }
+    .question p { margin-bottom:0.5rem; font-weight:bold; }
+    .options { display:flex; flex-wrap:wrap; gap:0.8rem; }
+    label { background:#f0f0f0; padding:0.4rem 0.8rem; border-radius:6px; cursor:pointer; transition:background 0.3s; }
+    input[type="radio"] { display:none; }
+    input[type="radio"]:checked+label { background:#3f51b5; color:white; font-weight:bold; }
+    button { background:#3f51b5; color:white; padding:0.8rem 1.5rem; border:none; border-radius:6px; font-size:1rem; cursor:pointer; margin-top:1rem; width:100%; }
+    button:hover { background:#2c3a95; }
+    footer { text-align:center; padding:1rem; font-size:0.9rem; color:#777; }
+    @media (max-width:600px){ .options{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>24/25年度香港基督教服務處天恒幼兒學校持份者對學校意見問卷 – 教師</h1>
+  </header>
+
+  <div class="instructions">
+    <ul>
+      <li>本問卷旨在收集你對學校工作的意見。</li>
+      <li>問卷是以不記名方式進行。</li>
+      <li>請選出一項最能表達你對問卷中每個項目所描述的情況的觀感：</li>
+      <li>非常同意｜同意｜中立｜不同意｜非常不同意｜不適用</li>
+      <li>如果你不認識某項目，或情況不適用，請選擇「不適用」。</li>
+      <li>本問卷共有62個項目，請全部回應。</li>
+    </ul>
+  </div>
+
+  <main id="survey"></main>
+  <div style="max-width:900px;margin:auto;padding:1rem;">
+    <button onclick="submitSurvey()">提交問卷</button>
+  </div>
+  <footer>
+    &copy; 2025 學校評估系統
+  </footer>
+
+  <script>
+    // === 問卷題目 ===
+    const data = [
+      // === 管理與組織 (24題)
+      { q:"學校有清晰的發展方向。", cat:"管理與組織" },
+      { q:"學校能考慮各方面條件，配合校情，探討未來發展的方向。", cat:"管理與組織" },
+      { q:"學校有適時檢討和跟進實行中的各項計劃。", cat:"管理與組織" },
+      { q:"學校的決策具透明度。", cat:"管理與組織" },
+      { q:"學校的安全措施完善，能保障兒童和員工的安全。", cat:"管理與組織" },
+      { q:"管理層有效帶領學校持續發展。", cat:"管理與組織" },
+      { q:"管理層有效發揮監察職能。", cat:"管理與組織" },
+      { q:"管理層重視我的意見。", cat:"管理與組織" },
+      { q:"管理層有效指導教師工作。", cat:"管理與組織" },
+      { q:"校長能賦權展能，讓教師發揮所長。", cat:"管理與組織" },
+      { q:"副校長／主任能促進領導層和教師間的溝通。", cat:"管理與組織" },
+      { q:"學校安排的培訓活動對我的工作有幫助。", cat:"管理與組織" },
+      { q:"學校為新入職教師提供足夠的培訓及支援。", cat:"管理與組織" },
+      { q:"學校已建立專業的交流文化。", cat:"管理與組織" },
+      { q:"學校考績有助促進教師的專業成長。", cat:"管理與組織" },
+      { q:"學校考績制度能公平地評鑑教師的工作表現。", cat:"管理與組織" },
+      { q:"學校的空間規劃理想，有利兒童進行不同的學習活動。", cat:"管理與組織" },
+      { q:"學校提供足夠資源，支援我的教學工作。", cat:"管理與組織" },
+      { q:"學校能通過自我評估準確檢視校情。", cat:"管理與組織" },
+      { q:"學校能落實「策劃—推行—評估」的自評循環理念。", cat:"管理與組織" },
+      { q:"我清楚知道如何進行學校的自評工作。", cat:"管理與組織" },
+      { q:"我有足夠的機會全面參與評鑑學校的工作。", cat:"管理與組織" },
+      { q:"進行自評時，學校能夠全面檢視過去一年的工作。", cat:"管理與組織" },
+      { q:"學校清楚向家長匯報自評結果和工作計劃。", cat:"管理與組織" },
+
+      // === 學與教 (27題)
+      { q:"學校的課程發展目標及政策清晰。", cat:"學與教" },
+      { q:"學校提供全面的課程，讓兒童發展多方面的潛能。", cat:"學與教" },
+      { q:"學校的課程能均衡地照顧兒童各方面的發展需要。", cat:"學與教" },
+      { q:"學校能按兒童的發展需要、能力、興趣和經驗，編排課程。", cat:"學與教" },
+      { q:"學校能以遊戲為策略設計課程。", cat:"學與教" },
+      { q:"學校為兒童提供豐富而適切的學習環境，引發兒童的學習興趣。", cat:"學與教" },
+      { q:"學校的課程統籌機制運作暢順。", cat:"學與教" },
+      { q:"學校能有效監察課程的實施。", cat:"學與教" },
+      { q:"學校能根據課程檢討結果修訂課程。", cat:"學與教" },
+      { q:"我經常因應兒童的學習表現來調節教學內容和策略。", cat:"學與教" },
+      { q:"我與其他教師協作良好。", cat:"學與教" },
+      { q:"我經常在課堂上安排不同形式的學習活動，例如小實驗、討論和口頭匯報等。", cat:"學與教" },
+      { q:"我能善用提問技巧，促進兒童學習。", cat:"學與教" },
+      { q:"我經常鼓勵兒童表達意見。", cat:"學與教" },
+      { q:"我經常提供機會，讓兒童發揮創意。", cat:"學與教" },
+      { q:"我着意培養兒童的自我管理能力。", cat:"學與教" },
+      { q:"兒童對學習有濃厚的興趣。", cat:"學與教" },
+      { q:"兒童與人交談時，表現自信。", cat:"學與教" },
+      { q:"兒童懂得運用不同的資源學習，例如圖書、玩具、教具等。", cat:"學與教" },
+      { q:"兒童懂得運用不同的方式表達自己，如說話、繪畫、創作等。", cat:"學與教" },
+      { q:"兒童經常與同伴互動交流。", cat:"學與教" },
+      { q:"兒童認真地完成學習活動。", cat:"學與教" },
+      { q:"兒童喜愛閱讀。", cat:"學與教" },
+      { q:"學校已制訂清晰的評估政策。", cat:"學與教" },
+      { q:"學校採用的兒童評估方法能有效促進兒童學習。", cat:"學與教" },
+      { q:"我有跟進評估資料，例如教學評估、兒童學習經驗評估等，以改善教學。", cat:"學與教" },
+      { q:"我經常向家長報告他們子女的學習情況，讓他們知悉其子女的學習表現和發展。", cat:"學與教" },
+
+      // === 學校文化及給予兒童的支援 (11題)
+      { q:"學校能支援教師，以適當策略照顧兒童的學習差異。", cat:"學校文化及給予兒童的支援" },
+      { q:"我能及早識別兒童的多元需要。", cat:"學校文化及給予兒童的支援" },
+      { q:"學校設有機制，能有效處理或支援兒童的多元需要。", cat:"學校文化及給予兒童的支援" },
+      { q:"學校能適切關顧初入學及中途入學兒童。", cat:"學校文化及給予兒童的支援" },
+      { q:"學校提供的活動能有效支援小一入學的兒童及其家長。", cat:"學校文化及給予兒童的支援" },
+      { q:"校內員工相處融洽。", cat:"學校文化及給予兒童的支援" },
+      { q:"家長與學校關係良好。", cat:"學校文化及給予兒童的支援" },
+      { q:"學校能安排切合家長需要的教育活動。", cat:"學校文化及給予兒童的支援" },
+      { q:"學校能與家長建立夥伴關係，支援兒童成長。", cat:"學校文化及給予兒童的支援" },
+      { q:"學校有團隊精神，士氣良好。", cat:"學校文化及給予兒童的支援" },
+      { q:"我對學校有歸屬感。", cat:"學校文化及給予兒童的支援" }
+    ];
+
+    const options = ["非常同意","同意","中立","不同意","非常不同意","不適用"];
+
+    function renderSurvey(){
+      const container=document.getElementById("survey"); container.innerHTML="";
+      const grouped={};
+      data.forEach(item=>{ if(!grouped[item.cat]) grouped[item.cat]=[]; grouped[item.cat].push(item.q); });
+      Object.keys(grouped).forEach(cat=>{
+        const section=document.createElement("section"); const h2=document.createElement("h2"); h2.textContent=cat; section.appendChild(h2);
+        grouped[cat].forEach((q,i)=>{
+          const div=document.createElement("div"); div.className="question";
+          const p=document.createElement("p"); p.textContent=q; div.appendChild(p);
+          const optDiv=document.createElement("div"); optDiv.className="options";
+          options.forEach((opt,j)=>{
+            const id=`${cat}_${i}_${j}`;
+            const input=document.createElement("input"); input.type="radio"; input.name=`${cat}_${i}`; input.id=id; input.value=opt;
+            const label=document.createElement("label"); label.setAttribute("for",id); label.textContent=opt;
+            optDiv.appendChild(input); optDiv.appendChild(label);
+          });
+          div.appendChild(optDiv); section.appendChild(div);
+        });
+        container.appendChild(section);
+      });
+    }
+
+    function submitSurvey(){
+      const answers={};
+      data.forEach((item)=>{
+        const name=`${item.cat}_${groupIndex(item.cat,item.q)}`;
+        const selected=document.querySelector(`input[name="${name}"]:checked`);
+        answers[item.q]=selected?selected.value:"未作答";
+      });
+
+      fetch("https://script.google.com/macros/s/AKfycby4J0tSEkreUyQn0YZuGPEt18StbfzmbtQjysMd8yV3tWBGmQuDy6WwYbAeXkiB4_sf/exec",{
+        method:"POST",
+        body:JSON.stringify(answers)
+      })
+      .then(res=>res.json())
+      .then(r=>{
+        alert("謝謝您的填寫！資料已寫入 Google Sheet。");
+        console.log(r);
+      })
+      .catch(e=>{
+        console.error("提交錯誤",e);
+        alert("提交失敗，請稍後再試。");
+      });
+    }
+
+    function groupIndex(cat,q){
+      return data.filter(d=>d.cat===cat).indexOf(data.find(d=>d.cat===cat && d.q===q));
+    }
+
+    renderSurvey();
+  </script>
+</body>
+</html>
